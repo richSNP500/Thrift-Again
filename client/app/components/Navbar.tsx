@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Menu, ShoppingCart, UserRound } from "lucide-react";
+import { primaryNavigation } from "../lib/site";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -24,14 +25,6 @@ export default function Navbar() {
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
-
-  const navLinks = [
-    { name: "Shop", href: "/shop" },
-    { name: "Topwear", href: "/topwear" },
-    { name: "Pants", href: "/pants" },
-    { name: "Footwear", href: "/footwear" },
-    { name: "Accessories", href: "/accessories" },
-  ];
 
   return (
     <header className="fixed top-0 left-0 w-full z-50 pointer-events-none">
@@ -93,9 +86,9 @@ export default function Navbar() {
             ${scrolled ? "text-white" : "text-black"}
           `}
         >
-          {navLinks.map((link) => (
+          {primaryNavigation.map((link) => (
             <Link
-              key={link.name}
+              key={link.label}
               href={link.href}
               className="
                 text-xs font-medium
@@ -103,7 +96,7 @@ export default function Navbar() {
                 transition-opacity duration-300
               "
             >
-              {link.name}
+              {link.label}
             </Link>
           ))}
         </div>

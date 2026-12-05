@@ -1,7 +1,8 @@
 
 import Hero from "./components/Hero";
 import Featured from "./components/Featured";
-
+import Footer from "./components/Footer";
+import BrandHighlights from "./components/BrandHighlights";
 export default function Home() {
   return (
     <main className="min-h-screen">
@@ -10,6 +11,12 @@ export default function Home() {
 
       {/* FEATURED SECTION */}
       <Featured />
+
+      {/* BRAND HIGHLIGHTS SECTION */}
+      <BrandHighlights />
+      {/* FOOTER */}
+      <Footer />
     </main>
   );
 }
+

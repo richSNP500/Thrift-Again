@@ -219,10 +219,10 @@ export default function Featured() {
   }, []);
 
   return (
-    <section className="w-full overflow-hidden py-10">
+    <section className="w-full overflow-hidden bg-[#0b0b0c] py-10 text-white">
 
       {/* HEADING */}
-      <h2 className="mb-8 text-center text-3xl font-semibold">
+      <h2 className="mb-8 text-center text-3xl font-semibold text-white">
         Featured
       </h2>
 
@@ -239,14 +239,14 @@ export default function Featured() {
           {/* TOPWEAR */}
           <a
             href="#topwear"
-            className="group relative flex h-52 w-80 shrink-0 items-center justify-center overflow-hidden bg-gray-300"
+            className="group relative flex h-52 w-80 shrink-0 items-center justify-center overflow-hidden bg-[#252528]"
           >
             <img
               src="/feat_topwear.jpeg"
               alt=""
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-110"
             />
-            <span className="absolute inset-0 bg-black/35 transition-colors duration-300 group-hover:bg-black/25" />
+            <span className="absolute inset-0 bg-black/45 transition-colors duration-300 group-hover:bg-black/35" />
 
             <h3 className="relative z-10 text-center text-2xl font-semibold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] transition-transform duration-300 group-hover:scale-110">
               Topwear
@@ -256,14 +256,14 @@ export default function Featured() {
           {/* BOTTOMWEAR */}
           <a
             href="#bottomwear"
-            className="group relative flex h-52 w-80 shrink-0 items-center justify-center overflow-hidden bg-gray-300"
+            className="group relative flex h-52 w-80 shrink-0 items-center justify-center overflow-hidden bg-[#252528]"
           >
             <img
               src="/feat_bottomwear.jpeg"
               alt=""
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-110"
             />
-            <span className="absolute inset-0 bg-black/35 transition-colors duration-300 group-hover:bg-black/25" />
+            <span className="absolute inset-0 bg-black/45 transition-colors duration-300 group-hover:bg-black/35" />
 
             <h3 className="relative z-10 text-center text-2xl font-semibold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] transition-transform duration-300 group-hover:scale-110">
               Bottomwear
@@ -273,14 +273,14 @@ export default function Featured() {
           {/* ACCESSORIES */}
           <a
             href="#accessories"
-            className="group relative flex h-52 w-80 shrink-0 items-center justify-center overflow-hidden bg-gray-300"
+            className="group relative flex h-52 w-80 shrink-0 items-center justify-center overflow-hidden bg-[#252528]"
           >
             <img
               src="/feat_accessories.jpeg"
               alt=""
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-110"
             />
-            <span className="absolute inset-0 bg-black/35 transition-colors duration-300 group-hover:bg-black/25" />
+            <span className="absolute inset-0 bg-black/45 transition-colors duration-300 group-hover:bg-black/35" />
 
             <h3 className="relative z-10 text-center text-2xl font-semibold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] transition-transform duration-300 group-hover:scale-110">
               Accessories
@@ -290,14 +290,14 @@ export default function Featured() {
           {/* FOOTWEAR */}
           <a
             href="#footwear"
-            className="group relative flex h-52 w-80 shrink-0 items-center justify-center overflow-hidden bg-gray-300"
+            className="group relative flex h-52 w-80 shrink-0 items-center justify-center overflow-hidden bg-[#252528]"
           >
             <img
               src="/feat_footwear.jpeg"
               alt=""
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-110"
             />
-            <span className="absolute inset-0 bg-black/35 transition-colors duration-300 group-hover:bg-black/25" />
+            <span className="absolute inset-0 bg-black/45 transition-colors duration-300 group-hover:bg-black/35" />
 
             <h3 className="relative z-10 text-center text-2xl font-semibold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] transition-transform duration-300 group-hover:scale-110">
               Footwear

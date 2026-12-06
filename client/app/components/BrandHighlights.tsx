@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import {
   Truck,
   RefreshCw,
@@ -65,186 +65,114 @@ const highlights = [
 ];
 
 export default function BrandHighlights() {
-  const carouselRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(true);
+  const dragStartX = useRef<number | null>(null);
+  const ignoreClickUntil = useRef(0);
 
-  useEffect(() => {
-    const carousel = carouselRef.current;
-    if (!carousel) return;
-
-    let frame = 0;
-
-    const updateCarouselState = () => {
-      const cards = Array.from(
-        carousel.querySelectorAll<HTMLElement>(".highlight-card"),
-      );
-      if (!cards.length) return;
-
-      const carouselCenter =
-        carousel.scrollLeft + carousel.clientWidth / 2;
-      let closestIndex = 0;
-      let closestDistance = Number.POSITIVE_INFINITY;
-
-      cards.forEach((card, index) => {
-        const cardCenter =
-          card.offsetLeft + card.offsetWidth / 2;
-        const distance = Math.abs(cardCenter - carouselCenter);
-
-        if (distance < closestDistance) {
-          closestDistance = distance;
-          closestIndex = index;
-        }
-      });
-
-      setActiveIndex(closestIndex);
-      setCanScrollLeft(carousel.scrollLeft > 8);
-      setCanScrollRight(
-        carousel.scrollLeft <
-          carousel.scrollWidth - carousel.clientWidth - 8,
-      );
-    };
-
-    const onScroll = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(updateCarouselState);
-    };
-
-    updateCarouselState();
-    carousel.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", updateCarouselState);
-
-    return () => {
-      cancelAnimationFrame(frame);
-      carousel.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", updateCarouselState);
-    };
-  }, []);
-
-  const scroll = (direction: "left" | "right") => {
-    const container = carouselRef.current;
-    if (!container) return;
-
-    const cards = Array.from(
-      container.querySelectorAll<HTMLElement>(".highlight-card"),
+  const moveCarousel = (direction: -1 | 1) => {
+    setActiveIndex(
+      (currentIndex) =>
+        (currentIndex + direction + highlights.length) % highlights.length,
     );
-    const nextIndex = Math.max(
-      0,
-      Math.min(
-        cards.length - 1,
-        activeIndex + (direction === "right" ? 1 : -1),
-      ),
-    );
-    const nextCard = cards[nextIndex];
-    if (!nextCard) return;
-
-    container.scrollTo({
-      left:
-        nextCard.offsetLeft -
-        (container.clientWidth - nextCard.offsetWidth) / 2,
-      behavior: "smooth",
-    });
   };
 
+  const scroll = (direction: "left" | "right") =>
+    moveCarousel(direction === "right" ? 1 : -1);
+
   const scrollToCard = (index: number) => {
-    const container = carouselRef.current;
-    if (!container) return;
-
-    const cards = Array.from(
-      container.querySelectorAll<HTMLElement>(".highlight-card"),
-    );
-    const nextCard = cards[index];
-    if (!nextCard) return;
-
-    container.scrollTo({
-      left:
-        nextCard.offsetLeft -
-        (container.clientWidth - nextCard.offsetWidth) / 2,
-      behavior: "smooth",
-    });
+    setActiveIndex(index);
   };
 
   return (
-    <section className="w-full bg-white text-black py-20 overflow-hidden">
+    <section className="w-full overflow-hidden bg-[#0b0b0c] py-20 text-white">
 
       {/* SECTION HEADER */}
       <div className="px-8 md:px-16 lg:px-24 mb-12 flex flex-col md:flex-row justify-between md:items-end gap-6">
 
         <div>
-          <p className="text-xs font-semibold tracking-[0.3em] text-gray-400 uppercase mb-4">
-            The Thrift Again Experience
-          </p>
-
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight uppercase">
-            More Than Just
-            <br />
-            Secondhand.
+          <h2 className="text-3xl font-bold tracking-tight text-white md:text-5xl">
+            Thrift Again
           </h2>
-
-          <p className="text-gray-500 text-sm mt-4 max-w-md leading-6">
-            Discover what makes shopping with Thrift Again
-            a different kind of fashion experience.
-          </p>
+          <div className="mt-4 h-1 w-20 bg-white" aria-hidden="true" />
         </div>
 
-        {/* NAVIGATION BUTTONS */}
-        <div className="flex items-center gap-3">
-
-          <button
-            onClick={() => scroll("left")}
-            aria-label="Scroll left"
-            disabled={!canScrollLeft}
-            className="flex h-12 w-12 items-center justify-center rounded-full border border-gray-300 transition-all duration-300 hover:border-black hover:bg-black hover:text-white disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-gray-300 disabled:hover:bg-transparent disabled:hover:text-black"
-          >
-            <ArrowLeft size={19} />
-          </button>
-
-          <button
-            onClick={() => scroll("right")}
-            aria-label="Scroll right"
-            disabled={!canScrollRight}
-            className="flex h-12 w-12 items-center justify-center rounded-full bg-black text-white transition-all duration-300 hover:scale-105 hover:bg-gray-700 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:scale-100 disabled:hover:bg-black"
-          >
-            <ArrowRight size={19} />
-          </button>
-
-        </div>
       </div>
 
-      {/* CARD CAROUSEL */}
+      {/* INFINITE 3D CARD CAROUSEL */}
       <div
-        ref={carouselRef}
-        className="flex gap-4 overflow-x-auto overflow-y-visible px-[calc((100%-280px)/2)] py-10 scroll-smooth snap-x snap-mandatory [scrollbar-width:none] md:gap-6 md:px-[calc((100%-340px)/2)] [&::-webkit-scrollbar]:hidden"
+        role="region"
+        aria-label="Thrift Again highlights"
+        className="relative flex h-107.5 w-full select-none items-center justify-center overflow-hidden [perspective:1200px] [touch-action:pan-y] md:h-[470px]"
+        onKeyDown={(event) => {
+          if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+            event.preventDefault();
+            moveCarousel(event.key === "ArrowRight" ? 1 : -1);
+          }
+        }}
       >
-
         {highlights.map((item, index) => {
           const Icon = item.icon;
-          const distance = Math.abs(index - activeIndex);
+          const relativeIndex =
+            (index - activeIndex + highlights.length) % highlights.length;
+          const offset =
+            relativeIndex > highlights.length / 2
+              ? relativeIndex - highlights.length
+              : relativeIndex;
+          const distance = Math.abs(offset);
+          const isActive = index === activeIndex;
+          const scale = isActive
+            ? 1.04
+            : Math.max(0.66, 0.92 - (distance - 1) * 0.13);
+          const rotation = Math.sign(offset) * Math.min(distance * 25, 60);
 
           return (
-            <div
+            <button
               key={item.number}
-              onClick={() => scrollToCard(index)}
-              className={`highlight-card group relative flex min-h-[350px] w-[280px] shrink-0 snap-center flex-col justify-between rounded-2xl border p-8 transition-all duration-500 ease-out md:w-[340px] ${
-                index === activeIndex
-                  ? "z-10 -translate-y-3 scale-[1.04] border-gray-200 bg-white shadow-[0_30px_70px_rgba(0,0,0,0.16)]"
-                  : `border-transparent bg-[#f5f5f5] ${
-                      distance === 1
-                        ? "scale-[0.96] opacity-75"
-                        : "scale-[0.92] opacity-45"
-                    }`
+              type="button"
+              onPointerDown={(event) => {
+                dragStartX.current = event.clientX;
+                event.currentTarget.setPointerCapture(event.pointerId);
+              }}
+              onPointerUp={(event) => {
+                if (dragStartX.current === null) return;
+
+                const dragDistance = event.clientX - dragStartX.current;
+                dragStartX.current = null;
+                if (Math.abs(dragDistance) < 45) return;
+
+                ignoreClickUntil.current = Date.now() + 250;
+                moveCarousel(dragDistance < 0 ? 1 : -1);
+              }}
+              onPointerCancel={() => {
+                dragStartX.current = null;
+              }}
+              onClick={() => {
+                if (Date.now() < ignoreClickUntil.current) return;
+                scrollToCard(index);
+              }}
+              aria-label={`${item.title}, ${index + 1} of ${highlights.length}`}
+              aria-current={isActive ? "true" : undefined}
+              tabIndex={distance <= 1 ? 0 : -1}
+              className={`highlight-card group absolute flex h-[350px] w-[280px] flex-col justify-between rounded-2xl border p-8 text-left transition-[transform,opacity,box-shadow] duration-500 ease-out md:h-[370px] md:w-[340px] ${
+                isActive
+                  ? "border-white/15 bg-[#171719] shadow-[0_30px_70px_rgba(0,0,0,0.65)]"
+                  : "border-white/5 bg-[#202023]"
               }`}
+              style={{
+                transform: `translateX(${offset * 68}%) translateZ(-${distance * 100}px) rotateY(${-rotation}deg) scale(${scale})`,
+                opacity: isActive ? 1 : Math.max(0.38, 0.8 - distance * 0.16),
+                zIndex: highlights.length - distance,
+              }}
             >
 
               {/* CARD TOP */}
               <div className="flex justify-between items-start">
 
-                <div className="w-16 h-16 rounded-full bg-white flex items-center justify-center group-hover:bg-black group-hover:text-white transition-all duration-500 group-hover:rotate-[-8deg] group-hover:scale-110">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#29292d] text-white transition-all duration-500 group-hover:rotate-[-8deg] group-hover:scale-110 group-hover:bg-white group-hover:text-black">
                   <Icon size={27} strokeWidth={1.5} />
                 </div>
 
-                <span className="text-xs text-gray-400 tracking-widest">
+                <span className="text-xs tracking-widest text-gray-400">
                   {item.number} / 06
                 </span>
 
@@ -253,15 +181,15 @@ export default function BrandHighlights() {
               {/* CARD CONTENT */}
               <div className="mt-12">
 
-                <p className="text-[10px] font-semibold tracking-[0.25em] text-gray-400 mb-3">
+                <p className="mb-3 text-[10px] font-semibold tracking-[0.25em] text-gray-400">
                   {item.label}
                 </p>
 
-                <h3 className="text-2xl font-bold tracking-tight mb-4 group-hover:translate-x-1 transition-transform duration-300">
+                <h3 className="mb-4 text-2xl font-bold tracking-tight text-white transition-transform duration-300 group-hover:translate-x-1">
                   {item.title}
                 </h3>
 
-                <p className="text-sm text-gray-500 leading-7">
+                <p className="text-sm leading-7 text-gray-400">
                   {item.description}
                 </p>
 
@@ -270,49 +198,53 @@ export default function BrandHighlights() {
               {/* CARD BOTTOM */}
               <div className="mt-8 flex items-center justify-between">
 
-                <div className="h-[1px] bg-gray-300 flex-1 group-hover:bg-black transition-colors duration-500" />
+                <div className="h-px flex-1 bg-gray-700 transition-colors duration-500 group-hover:bg-white" />
 
                 <ArrowRight
                   size={19}
-                  className="ml-4 text-gray-400 group-hover:text-black group-hover:translate-x-2 transition-all duration-300"
+                  className="ml-4 text-gray-500 transition-all duration-300 group-hover:translate-x-2 group-hover:text-white"
                 />
 
               </div>
 
-            </div>
+            </button>
           );
         })}
-
       </div>
 
-      <div className="mt-2 flex justify-center gap-2" aria-label="Choose highlight card">
-        {highlights.map((item, index) => (
-          <button
-            key={item.number}
-            type="button"
-            onClick={() => scrollToCard(index)}
-            aria-label={`Show ${item.title}`}
-            aria-current={index === activeIndex ? "true" : undefined}
-            className={`h-1.5 rounded-full transition-all duration-300 ${
-              index === activeIndex
-                ? "w-8 bg-black"
-                : "w-2 bg-gray-300 hover:bg-gray-500"
-            }`}
-          />
-        ))}
-      </div>
+      <div className="mt-2 flex items-center justify-center gap-4">
+        <button
+          onClick={() => scroll("left")}
+          aria-label="Previous highlight"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white transition-all duration-300 hover:border-white hover:bg-white hover:text-black"
+        >
+          <ArrowLeft size={17} />
+        </button>
 
-      {/* BOTTOM BRAND MESSAGE */}
-      <div className="px-8 md:px-16 lg:px-24 mt-12 flex flex-col md:flex-row justify-between gap-4 items-start md:items-center">
+        <div className="flex items-center gap-2" role="group" aria-label="Choose highlight card">
+          {highlights.map((item, index) => (
+            <button
+              key={item.number}
+              type="button"
+              onClick={() => scrollToCard(index)}
+              aria-label={`Show ${item.title}`}
+              aria-current={index === activeIndex ? "true" : undefined}
+              className={`h-1.5 rounded-full transition-all duration-300 ${
+                index === activeIndex
+                  ? "w-8 bg-white"
+                  : "w-2 bg-gray-600 hover:bg-gray-400"
+              }`}
+            />
+          ))}
+        </div>
 
-        <p className="text-xs text-gray-400 tracking-widest uppercase">
-          Good Style. Second Chances.
-        </p>
-
-        <p className="text-xs text-gray-400">
-          DISCOVER. REUSE. REPEAT.
-        </p>
-
+        <button
+          onClick={() => scroll("right")}
+          aria-label="Next highlight"
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-black transition-all duration-300 hover:scale-105 hover:bg-gray-200"
+        >
+          <ArrowRight size={17} />
+        </button>
       </div>
 
     </section>

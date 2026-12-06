@@ -4,7 +4,7 @@ import { categoryNavigation } from "../lib/site";
 
 function FacebookIcon() {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 fill-current">
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-7 w-7 fill-current">
       <path d="M14 8.5V7.25c0-.7.47-1.25 1.17-1.25H17V2.75h-2.25A4.75 4.75 0 0 0 10 7.5V8.5H7.5V12H10v8h4v-8h2.55l.45-3.5H14Z" />
     </svg>
   );
@@ -12,7 +12,7 @@ function FacebookIcon() {
 
 function InstagramIcon() {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 fill-none stroke-current">
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-7 w-7 fill-none stroke-current">
       <rect x="3" y="3" width="18" height="18" rx="5" strokeWidth="2" />
       <circle cx="12" cy="12" r="4" strokeWidth="2" />
       <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
@@ -22,7 +22,7 @@ function InstagramIcon() {
 
 function TwitterIcon() {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 fill-current">
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-7 w-7 fill-current">
       <path d="M21 5.2c-.7.3-1.5.5-2.3.6a4 4 0 0 0-7 2.7v.9A11.3 11.3 0 0 1 3.5 4.8a4 4 0 0 0 1.2 5.4c-.6 0-1.2-.2-1.8-.5 0 1.9 1.4 3.6 3.3 4-.6.2-1.2.2-1.8.1.6 1.7 2.2 2.9 4 2.9A8.1 8.1 0 0 1 3.5 18c-.3 0-.7 0-1-.1A11.4 11.4 0 0 0 8.7 19.8c7.4 0 11.5-6.2 11.5-11.5V7.8c.8-.6 1.4-1.3 2-2.1-.7.3-1.5.5-2.2.6Z" />
     </svg>
   );
@@ -30,7 +30,7 @@ function TwitterIcon() {
 
 function YouTubeIcon() {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 fill-current">
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-7 w-7 fill-current">
       <path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.6 15.4V8.6l6.1 3.4-6.1 3.4Z" />
     </svg>
   );

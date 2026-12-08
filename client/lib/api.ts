@@ -62,29 +62,28 @@ export async function getApiHealth(): Promise<ApiHealth> {
 }
 
 // Retrieve products
-export async function getProducts(
-  filters: ProductFilters = {}
-): Promise<ProductResponse> {
-  const params = new URLSearchParams();
 
-  Object.entries(filters).forEach(([key, value]) => {
-    if (value !== undefined && value !== "") {
-      params.set(key, String(value));
-    }
-  });
-
+export async function getProducts(): Promise<Product[]> {
   const response = await fetch(
-    `${API_URL}/api/products?${params.toString()}`,
+    `${API_URL}/api/products`,
     {
       cache: "no-store",
     }
   );
 
   if (!response.ok) {
-    throw new Error("Failed to retrieve products");
+    throw new Error(
+      `Failed to fetch products: ${response.status}`
+    );
   }
 
-  return response.json() as Promise<ProductResponse>;
+  const data = await response.json();
+
+  if (!Array.isArray(data.products)) {
+    throw new Error("Invalid products response from backend");
+  }
+
+  return data.products;
 }
 
 // Retrieve one product by ID or slug
@@ -106,4 +105,19 @@ export async function getProduct(
     (await response.json()) as SingleProductResponse;
 
   return data.product;
+}
+
+export function formatPrice(priceFils: number): string {
+  return new Intl.NumberFormat("en-AE", {
+    style: "currency",
+    currency: "AED",
+  }).format(priceFils / 100);
+}
+
+export async function getProductBySlug(
+  slug: string
+): Promise<Product | null> {
+  const products = await getProducts();
+
+  return products.find((product) => product.slug === slug) ?? null;
 }
